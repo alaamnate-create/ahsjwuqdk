@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>هدية حب 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        135deg,
+        #fff8f0,
+        #fff4e6,
+        #fdf1dc,
+        #fffaf3
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ================= SCENE ================= */
+
+.scene{
+    position:relative;
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* ================= ENVELOPE ================= */
+
+.envelope{
+    width:260px;
+    cursor:pointer;
+    transition:1s;
+    z-index:5;
+}
+
+.envelope img{
+    width:100%;
+    filter:drop-shadow(0 25px 35px rgba(0,0,0,0.2));
+}
+
+/* ================= FLOWERS ================= */
+
+.flowers{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.flower{
+    position:absolute;
+    opacity:0;
+    animation:explode 5s linear forwards;
+}
+
+.wwer img{
+    width:100%;
+}
+
+/* ================= FINAL ================= */
+
+.final{
+    position:absolute;
+    opacity:0;
+    transform:scale(0.8) translateY(40px);
+    transition:1.5s;
+    text-align:center;
+}
+
+.final.show{
+    opacity:1;
+    transform:scale(1) translateY(0);
+}
+
+.card{
+    width:320px;
+    padding:25px;
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(255,255,255,0.92),
+        rgba(255,248,240,0.92)
+    );
+
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.heart{
+    font-size:30px;
+    margin-top:10px;
+    animation:beat 1s infinite;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes beat{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.2);}
+}
+
+@keyframes explode{
+0%{opacity:0; transform:translate(0,0) scale(0.2);}
+10%{opacity:1;}
+100%{opacity:0; transform:translate(var(--x),var(--y)) scale(1.8);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<!-- ENVELOPE -->
+<div class="envelope" id="envelope" onclick="openGift()">
+<img src="envelope1.png">
+</div>
+
+<!-- FLOWERS -->
+<div class="flowers" id="flowers"></div>
+
+<!-- FINAL MESSAGE (ثابتة مو تعديل من المستخدم) -->
+<div class="final" id="final">
+
+<div class="card">
+
+<h2>إلى: شهد 💖</h2>
+
+<p>
+أحبچ… مو بس كلمة، هذا شعور ما ينكتب 🤍
+<br>
+كلشي بيج يخلي الدنيا أهدأ وأجمل
+</p>
+
+<div class="heart">💗</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music/song.mp3">
+</audio>
+
+<script>
+
+const flowerImages = [
+"flower1.png",
+"flower2.png",
+"flower3.png",
+"flower4.png",
+"flower5.png"
+];
+
+function openGift(){
+
+document.getElementById("music").play();
+
+/* اخفاء الضرف */
+const envelope = document.getElementById("envelope");
+envelope.style.transform = "scale(0)";
+envelope.style.opacity = "0";
+
+/* انفجار الورود */
+const flowers = document.getElementById("flowers");
+
+const cx = window.innerWidth/2;
+const cy = window.innerHeight/2;
+
+for(let i=0;i<200;i++){
+
+let f = document.createElement("div");
+f.className = "flower";
+
+const angle = Math.random()*Math.PI*2;
+const dist = 200 + Math.random()*900;
+
+const x = Math.cos(angle)*dist;
+const y = Math.sin(angle)*dist;
+
+f.style.left = cx+"px";
+f.style.top = cy+"px";
+
+f.style.setProperty("--x", x+"px");
+f.style.setProperty("--y", y+"px");
+
+let img = flowerImages[Math.floor(Math.random()*flowerImages.length)];
+f.innerHTML = `<img src="${img}">`;
+
+flowers.appendChild(f);
+
+setTimeout(()=>f.remove(),8000);
+
+}
+
+/* ظهور الرسالة */
+setTimeout(()=>{
+document.getElementById("final").classList.add("show");
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
